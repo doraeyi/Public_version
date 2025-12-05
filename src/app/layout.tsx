@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import { Toaster } from 'sonner'
-import Banner from '@/components/banner'
 import Providers from './providers'
 import './globals.css'
-
 
 
 export const metadata: Metadata = {
@@ -21,11 +19,10 @@ export default function RootLayout({
       <body
         className='min-h-screen flex flex-col'
       >
-            <Providers>
-              <Banner />
-              {children}
-              <Toaster richColors />
-            </Providers>
+        <Providers>
+          {children}
+          <Toaster richColors />
+        </Providers>
       </body>
     </html>
   )

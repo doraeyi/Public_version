@@ -10,8 +10,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/hooks/use-auth'
@@ -42,32 +40,19 @@ const UserMenu = () => {
       {user
         ? (
               <DropdownMenu>
-                <DropdownMenuTrigger className="rounded-full">
-                  <Avatar>
+                <DropdownMenuTrigger className="flex w-full items-center gap-2 rounded-md p-2 hover:bg-accent">
+                  <Avatar className="h-8 w-8">
                     <AvatarImage
                       src={`https://www.gravatar.com/avatar/${md5(user.email ?? '')}?d=identicon`}
                     />
                     <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
                   </Avatar>
+                  <div className="flex flex-col items-start text-sm">
+                    <span className="font-medium">{user.name}</span>
+                    <span className="text-xs text-muted-foreground">{user.userId}</span>
+                  </div>
                 </DropdownMenuTrigger>
-                {/* 下面 距離右邊的距離 10px */}
-                <DropdownMenuContent align="end" className="right-10">
-                  <DropdownMenuLabel className="rounded-sm hover:bg-accent">
-                    <div className="flex items-center gap-2">
-                      <Avatar>
-                        <AvatarImage
-                          src={`https://www.gravatar.com/avatar/${md5(user.email ?? '')}?d=identicon`}
-                        />
-                        <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
-                      </Avatar>
-
-                      <div>
-                        <h3>{user.name}</h3>
-                        <p>{user.userId}</p>
-                      </div>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
+                <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem>
                     <button
                       type="button"
@@ -84,7 +69,7 @@ const UserMenu = () => {
                         }
                       }}
                     >
-                      <LogOutIcon />
+                      <LogOutIcon className="h-4 w-4" />
                       <span>登出</span>
                     </button>
                   </DropdownMenuItem>
